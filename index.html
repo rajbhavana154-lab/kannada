@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Task Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <header class="header">
+        <div>
+            <p class="small-heading">STUDENT PRODUCTIVITY</p>
+            <h1>My Dashboard 👋</h1>
+            <p class="subtitle">Welcome back! Let's make today productive.</p>
+        </div>
+
+        <div class="date-box">
+            <p id="currentDate"></p>
+            <h3 id="currentTime"></h3>
+        </div>
+    </header>
+
+    <!-- Summary cards -->
+    <section class="summary">
+
+        <div class="summary-card total-card">
+            <p>Total Tasks</p>
+            <h2 id="totalCount">0</h2>
+            <span>All your tasks</span>
+        </div>
+
+        <div class="summary-card completed-card">
+            <p>Completed</p>
+            <h2 id="completedCount">0</h2>
+            <span>Tasks finished</span>
+        </div>
+
+        <div class="summary-card pending-card">
+            <p>Pending</p>
+            <h2 id="pendingCount">0</h2>
+            <span>Tasks remaining</span>
+        </div>
+
+    </section>
+
+    <!-- Progress -->
+    <section class="progress-section">
+        <div class="progress-heading">
+            <h3>Your Daily Progress</h3>
+            <strong id="progressPercentage">0%</strong>
+        </div>
+
+        <div class="progress-track">
+            <div id="progressBar" class="progress-fill"></div>
+        </div>
+
+        <p id="progressMessage">Start adding tasks!</p>
+    </section>
+
+    <!-- Calendar -->
+    <section class="calendar-section">
+
+        <div class="calendar-header">
+            <div>
+                <h2>My Calendar 📅</h2>
+                <p>Select a date to see your tasks.</p>
+            </div>
+
+            <div class="month-navigation">
+                <button id="prevMonth" aria-label="Previous month">❮</button>
+                <h3 id="monthYear"></h3>
+                <button id="nextMonth" aria-label="Next month">❯</button>
+            </div>
+        </div>
+
+        <div class="calendar-weekdays">
+            <span>Sun</span>
+            <span>Mon</span>
+            <span>Tue</span>
+            <span>Wed</span>
+            <span>Thu</span>
+            <span>Fri</span>
+            <span>Sat</span>
+        </div>
+
+        <div id="calendarDays" class="calendar-days"></div>
+
+        <div class="calendar-legend">
+            <span><i class="today-dot"></i> Today</span>
+            <span><i class="task-dot"></i> Has tasks</span>
+            <span><i class="selected-dot"></i> Selected date</span>
+        </div>
+
+    </section>
+
+    <!-- Task section -->
+    <section class="task-section">
+
+        <div class="section-heading">
+            <div>
+                <h2>My Tasks 📝</h2>
+                <p id="taskDateHeading">Tasks for today</p>
+            </div>
+
+            <button id="showAllTasks" class="show-all-button">
+                Show All Tasks
+            </button>
+        </div>
+
+        <form id="taskForm">
+
+            <input
+                type="text"
+                id="taskInput"
+                placeholder="What do you need to do?"
+                maxlength="100"
+                autocomplete="off"
+                required
+            >
+
+            <input
+                type="date"
+                id="taskDate"
+                required
+            >
+
+            <button type="submit" class="add-button">
+                + Add Task
+            </button>
+
+        </form>
+
+        <div class="filters">
+
+            <button class="filter-button active" data-filter="all">
+                All
+            </button>
+
+            <button class="filter-button" data-filter="pending">
+                Pending
+            </button>
+
+            <button class="filter-button" data-filter="completed">
+                Completed
+            </button>
+
+        </div>
+
+        <ul id="taskList"></ul>
+
+        <div id="emptyMessage" class="empty-message">
+            <div class="empty-icon">📝</div>
+            <h3>No tasks yet!</h3>
+            <p>Add your first task and get productive.</p>
+        </div>
+
+    </section>
+
+    <footer>
+        <p>Made with ❤️ for your productive student life.</p>
+        <p>Student Task Manager © 2026</p>
+    </footer>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
